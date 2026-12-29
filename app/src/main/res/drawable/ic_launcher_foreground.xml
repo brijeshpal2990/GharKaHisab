@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Interlocking angled terracotta roof fold -->
+    <path
+        android:fillColor="#C45C3E"
+        android:pathData="M54,23 L83,46 L74,46 L54,30 L34,46 L25,46 Z" />
+    <!-- Sculpted deep ink G / ledger-notch monogram -->
+    <path
+        android:fillColor="#151412"
+        android:pathData="M32,48 L45,48 L45,71 L74,71 L74,60 L58,60 L58,50 L83,50 L83,75 C83,80.5 79.5,84 74,84 L39.5,84 C35,84 32,81 32,76 Z" />
+    <!-- Subtle stone ledger tick bar -->
+    <path
+        android:fillColor="#CFC9BE"
+        android:pathData="M46,42 h13 a2.2,2.2 0 0,1 0,4.4 h-13 a2.2,2.2 0 0,1 0,-4.4 z" />
+    <!-- Emerald settlement dot -->
+    <path
+        android:fillColor="#1E784B"
+        android:pathData="M70,37 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+    <!-- Slate-blue balance dot -->
+    <path
+        android:fillColor="#285C8B"
+        android:pathData="M52,56.5 m-3.4,0 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0" />
+</vector>
