@@ -285,8 +285,7 @@ private fun MainLedgerHost(
                         onHapticsChange = { vm.setHapticsEnabled(it) },
                         onSoundsChange = { vm.setSoundsEnabled(it) },
                         onExportBackup = { vm.exportBackupJson() },
-                        onRestoreBackup = { vm.restoreBackupFromUri(it) },
-                        onResetAllData = { vm.resetAllData() }
+                        onRestoreBackup = { vm.restoreBackupFromUri(it) }
                     )
                 }
             }

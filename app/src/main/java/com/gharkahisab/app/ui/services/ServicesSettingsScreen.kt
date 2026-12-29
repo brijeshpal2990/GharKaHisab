@@ -47,11 +47,9 @@ import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.PushPin
 import androidx.compose.material.icons.rounded.Remove
-import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.Upload
 import androidx.compose.material.icons.rounded.Vibration
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -138,7 +136,6 @@ fun ServicesSettingsScreen(
     onSoundsChange: (Boolean) -> Unit,
     onExportBackup: () -> Unit,
     onRestoreBackup: (Uri) -> Unit,
-    onResetAllData: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -147,7 +144,6 @@ fun ServicesSettingsScreen(
     var editingService by remember { mutableStateOf<ServiceEntity?>(null) }
     var showAddSheet by remember { mutableStateOf(false) }
     var showLangDialog by remember { mutableStateOf(false) }
-    var showResetConfirm by remember { mutableStateOf(false) }
 
     LaunchedEffect(openNewService) {
         if (openNewService) {
@@ -407,15 +403,6 @@ fun ServicesSettingsScreen(
                         Text(s.restoreJson, color = p.ink, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
-                Spacer(Modifier.height(8.dp))
-                TextButton(
-                    onClick = { showResetConfirm = true },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Icon(Icons.Rounded.RestartAlt, contentDescription = null, tint = p.err, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text("Reset All Data / Start Fresh", color = p.err, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                }
             }
         }
 
@@ -445,24 +432,6 @@ fun ServicesSettingsScreen(
             strings = s,
             onSelect = onLanguageChange,
             onDismiss = { showLangDialog = false }
-        )
-    }
-
-    if (showResetConfirm) {
-        AlertDialog(
-            onDismissRequest = { showResetConfirm = false },
-            containerColor = p.card,
-            title = { Text("Start completely fresh?", fontWeight = FontWeight.Bold, color = p.ink) },
-            text = { Text("This clears all saved services, logs, and receipts on this device so you can start again from ₹0. Export a JSON backup first if needed.", color = p.muted, fontSize = 13.sp) },
-            confirmButton = {
-                Button(
-                    onClick = { showResetConfirm = false; onResetAllData() },
-                    colors = ButtonDefaults.buttonColors(containerColor = p.err, contentColor = Color.White)
-                ) { Text("Clear & Reset") }
-            },
-            dismissButton = {
-                TextButton(onClick = { showResetConfirm = false }) { Text(s.cancel, color = p.muted) }
-            }
         )
     }
 

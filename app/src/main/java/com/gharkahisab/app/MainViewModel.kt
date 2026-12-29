@@ -750,18 +750,4 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             }
         }
     }
-
-    fun resetAllData() {
-        viewModelScope.launch(Dispatchers.IO) {
-            dao.deleteAllLogs()
-            dao.deleteAllSettledCycles()
-            dao.deleteAllPauses()
-            dao.deleteAllRates()
-            dao.deleteAllServices()
-            prefsManager.setHolidayMode(false)
-            prefsManager.setOnboardingDone(false)
-            GharKaHisabWidget.refreshAll(app)
-            haptics.trigger(TactileEvent.WARNING)
-        }
-    }
 }
