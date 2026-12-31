@@ -11,6 +11,20 @@
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/showcase_banner.png" alt="GharKaHisab App Showcase" width="100%" />
+</p>
+
+<p align="center">
+  <img src="docs/screen_onboarding.png" alt="Clean Onboarding Language Screen" width="240" />
+  &nbsp;&nbsp;
+  <img src="docs/screen_quick_entry.png" alt="Milk Smart Unit Entry Sheet" width="240" />
+  &nbsp;&nbsp;
+  <img src="docs/screen_services.png" alt="Services & Settings Screen" width="240" />
+</p>
+
 ## What It Solves
 
 Tracking daily household deliveries and monthly help (milk, newspaper, water cans, tiffin, maid, driver, laundry) on paper or memory makes mid-cycle rate changes, extra leaves, holidays, and partial payments confusing. **GharKaHisab** keeps everything clear, local, and fast on your phone.
